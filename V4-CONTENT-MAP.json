@@ -1,0 +1,497 @@
+{
+  "version": "4.0",
+  "articles": [
+    {
+      "id": "gain-staging",
+      "title": "Gain staging",
+      "category": "Fundamentals",
+      "level": "Beginner",
+      "summary": "Set and preserve sensible signal levels at every point in a signal path.",
+      "plain": "Gain staging is the practice of managing level between sources, tracks, buses and processors so each stage receives a healthy signal without accidental overload. The goal is predictable operation and headroom, not hitting one magic meter number.",
+      "technical": "In floating-point DAWs, internal buses may tolerate levels above 0 dBFS without immediate clipping, but plugins can model analog input stages or clip internally. Track faders placed after a plugin do not reduce the level hitting that plugin. Trim before the stage whose input you need to control.",
+      "use": "Check the source, clip gain, plugin input, channel meter, bus and master. Use level matching when comparing processors. Leave practical headroom for later processing and export.",
+      "avoid": "Do not normalize every track to the same peak, confuse fader position with plugin input level, or turn down the master to conceal clipping earlier in the chain.",
+      "related": [
+        "dynamics-range",
+        "clipping",
+        "metering"
+      ]
+    },
+    {
+      "id": "frequency-spectrum",
+      "title": "Frequency spectrum",
+      "category": "Fundamentals",
+      "level": "Beginner",
+      "summary": "Understand how pitch and tonal energy are distributed across the audible range.",
+      "plain": "Frequency is measured in hertz (Hz). Lower frequencies are perceived as bass; higher frequencies as treble. A sound usually contains a fundamental plus harmonics and other partials.",
+      "technical": "The nominal human hearing range is often described as about 20 Hz to 20 kHz, but hearing varies with age, level and individual. Musical fundamentals and harmonics overlap across instruments. Frequency labels are perceptual shorthand, not strict boundaries.",
+      "use": "Use analyzers to investigate, then listen. Compare in context and identify whether a frequency is a source problem or masking from another part.",
+      "avoid": "Do not EQ by memorized frequency charts alone. Analyzer peaks do not automatically indicate problems.",
+      "related": [
+        "masking",
+        "equalization",
+        "harmonics"
+      ]
+    },
+    {
+      "id": "harmonics",
+      "title": "Harmonics and overtones",
+      "category": "Fundamentals",
+      "level": "Intermediate",
+      "summary": "Learn why harmonic content shapes timbre, brightness and audibility.",
+      "plain": "A harmonic series contains components at integer multiples of a fundamental frequency. These components help distinguish one instrument from another playing the same note.",
+      "technical": "Real sounds can contain inharmonic partials, noise and time-varying spectra. Saturation and clipping generate additional spectral components, often increasing upper harmonics.",
+      "use": "Use harmonic enhancement when a bass fundamental is difficult to hear on small speakers, or when a sound needs added density.",
+      "avoid": "More harmonics do not always mean more clarity. Excessive saturation can create harshness and mask other parts.",
+      "related": [
+        "frequency-spectrum",
+        "saturation",
+        "bass-translation"
+      ]
+    },
+    {
+      "id": "masking",
+      "title": "Frequency masking",
+      "category": "Fundamentals",
+      "level": "Intermediate",
+      "summary": "Understand why two sounds can compete even when each sounds clear alone.",
+      "plain": "Masking happens when one sound makes another harder to hear. Similar frequency content, timing, loudness and arrangement density all contribute.",
+      "technical": "Simultaneous masking is strongest when components overlap in frequency and time. Temporal masking can occur immediately before or after a louder event. Masking is not solved only with EQ; arrangement and level are often better tools.",
+      "use": "Identify the important element, then try arrangement, octave changes, panning where appropriate, automation, envelope shaping or small targeted EQ moves.",
+      "avoid": "Do not carve every track into a narrow slot. That can make the whole mix thin and unnatural.",
+      "related": [
+        "frequency-spectrum",
+        "equalization",
+        "arrangement"
+      ]
+    },
+    {
+      "id": "dynamics-range",
+      "title": "Dynamic range and crest factor",
+      "category": "Fundamentals",
+      "level": "Intermediate",
+      "summary": "Separate peak level, average level and perceived loudness.",
+      "plain": "Dynamic range describes the difference between quieter and louder portions of a signal or program. Crest factor is the difference between peak level and an average-level measure.",
+      "technical": "Peak, RMS, short-term LUFS and integrated LUFS describe different properties. Crest factor depends on the averaging method and measurement window, so state the meter method when comparing values.",
+      "use": "Use dynamics processing to control a specific problem: inconsistent phrases, transient peaks, or mix-bus movement. Preserve contrast when it serves the music.",
+      "avoid": "Do not chase loudness by flattening every transient. A louder signal often sounds better in an unmatched comparison.",
+      "related": [
+        "compression",
+        "limiting",
+        "loudness"
+      ]
+    },
+    {
+      "id": "phase-polarity",
+      "title": "Phase and polarity",
+      "category": "Fundamentals",
+      "level": "Advanced",
+      "summary": "Understand timing relationships and why layered sounds can lose low end or punch.",
+      "plain": "Polarity inversion flips a waveform's sign. Phase describes a signal's position within a cycle. These are related but not interchangeable concepts.",
+      "technical": "A time delay produces frequency-dependent phase shift. A polarity flip is a 180-degree inversion at all frequencies. Two correlated signals can reinforce or cancel depending on their relative phase and spectral content.",
+      "use": "Check polarity and timing when layering kick samples, multi-mic drums, bass DI and amp, or doubled sources. Listen in mono and use correlation tools as clues.",
+      "avoid": "Do not flip polarity simply because a meter looks unusual. Choose the setting that works across the full source and arrangement.",
+      "related": [
+        "stereo-mono",
+        "comb-filtering",
+        "low-end"
+      ]
+    },
+    {
+      "id": "stereo-mono",
+      "title": "Stereo, mono and width",
+      "category": "Fundamentals",
+      "level": "Intermediate",
+      "summary": "Understand the difference between left-right information and perceived spaciousness.",
+      "plain": "Stereo reproduction uses differences between left and right channels. Mono sums channels to a single signal. Width can come from panning, level differences, time differences, decorrelation and ambience.",
+      "technical": "Mid-side encoding represents the center component and the difference between left and right. Widening can reduce mono compatibility when it relies on phase differences or anti-correlated material.",
+      "use": "Build width through arrangement and panning first. Use stereo effects intentionally, then check mono compatibility and the low end.",
+      "avoid": "Do not widen every track. Keep essential low-frequency anchors stable unless the production calls for a deliberate effect.",
+      "related": [
+        "phase-polarity",
+        "mid-side",
+        "panning"
+      ]
+    },
+    {
+      "id": "equalization",
+      "title": "Equalization (EQ)",
+      "category": "Processing",
+      "level": "Beginner",
+      "summary": "Shape tonal balance by changing the level of selected frequency regions.",
+      "plain": "An equalizer changes the amplitude of parts of the frequency spectrum. Corrective EQ addresses problems; tonal EQ shapes character or balance.",
+      "technical": "Filter topology, slope, resonance, phase response, bandwidth and dynamic behavior affect how EQ sounds. Minimum-phase EQ changes phase around filters; linear-phase designs trade latency and possible pre-ringing for a different phase response.",
+      "use": "Identify the audible issue first. Use broad moves for broad tonal balance and narrow moves only for specific resonances. Compare at matched loudness.",
+      "avoid": "Avoid automatic high-pass filters, extreme narrow cuts, and boosts made only because a chart says a source should have them.",
+      "related": [
+        "dynamic-eq",
+        "masking",
+        "frequency-spectrum"
+      ]
+    },
+    {
+      "id": "dynamic-eq",
+      "title": "Dynamic EQ",
+      "category": "Processing",
+      "level": "Intermediate",
+      "summary": "Apply EQ only when a frequency becomes excessive or changes over time.",
+      "plain": "Dynamic EQ combines frequency-selective filtering with level-dependent behavior. A band can reduce or increase only when its detector crosses a threshold.",
+      "technical": "Unlike conventional static EQ, gain changes vary with the detector signal, attack/release and range settings. It can behave like a frequency-selective compressor, though implementations differ.",
+      "use": "Use it for resonances that appear only on certain notes, vocal harshness that changes by phrase, or bass notes with uneven energy.",
+      "avoid": "Do not use dynamic EQ as a default replacement for static balance or arrangement fixes. Watch for pumping and dulling.",
+      "related": [
+        "equalization",
+        "compression",
+        "masking"
+      ]
+    },
+    {
+      "id": "compression",
+      "title": "Compression",
+      "category": "Processing",
+      "level": "Beginner",
+      "summary": "Control dynamic level differences and reshape envelope behavior.",
+      "plain": "A compressor reduces gain when a signal crosses a threshold. Ratio determines how much level above threshold is reduced. Attack and release shape how quickly gain reduction responds and recovers.",
+      "technical": "Knee, detector path, RMS/peak behavior, feed-forward/feed-back topology, sidechain filtering and time constants all influence response. At a 4:1 ratio, 4 dB above threshold becomes roughly 1 dB above threshold in an ideal static model.",
+      "use": "Use compression to solve level inconsistency, shape punch or add density. Set threshold for the amount of reduction the source actually needs, then tune timing by ear.",
+      "avoid": "Do not select attack/release from a preset without listening to groove and envelope. Gain-match bypass and watch noise lift.",
+      "related": [
+        "compressor-types",
+        "parallel-compression",
+        "limiting"
+      ]
+    },
+    {
+      "id": "compressor-types",
+      "title": "Compressor circuit families",
+      "category": "Processing",
+      "level": "Advanced",
+      "summary": "Compare common compressor designs and their typical behavior.",
+      "plain": "FET, optical, VCA and vari-mu describe broad circuit or gain-control approaches. They are useful starting language for understanding classic hardware-inspired tools.",
+      "technical": "A FET design uses a field-effect transistor as a variable gain element; optical designs use a light source and photo-sensitive element; VCA designs use a voltage-controlled amplifier; vari-mu designs vary gain through tube behavior. Modern plugins may model, approximate or combine behaviors.",
+      "use": "Choose by envelope, tone, control range and workflow rather than type label alone. Use faster designs for peak control when appropriate and smoother designs for leveling when appropriate.",
+      "avoid": "No circuit family guarantees a single sound. Plugin implementations and settings vary widely.",
+      "related": [
+        "compression",
+        "parallel-compression",
+        "saturation"
+      ]
+    },
+    {
+      "id": "parallel-compression",
+      "title": "Parallel compression",
+      "category": "Processing",
+      "level": "Intermediate",
+      "summary": "Blend a heavily processed path with the original signal.",
+      "plain": "Parallel compression mixes a compressed duplicate or send return with the dry signal. The dry path can retain transient definition while the compressed path adds sustain and density.",
+      "technical": "The blend is affected by latency compensation, polarity, phase response, filtering and the compressor's time constants. Parallel paths may sum nonlinearly in perceived loudness and crest factor.",
+      "use": "Create a send or duplicate, compress more assertively than you would on the main path, then blend quietly until the source gains useful body.",
+      "avoid": "Check latency and phase, and level-match. Parallel compression can exaggerate room noise, cymbal spill and breaths.",
+      "related": [
+        "compression",
+        "routing",
+        "dynamics-range"
+      ]
+    },
+    {
+      "id": "limiting",
+      "title": "Limiting and clipping",
+      "category": "Processing",
+      "level": "Intermediate",
+      "summary": "Control peaks and understand the difference between limiting and clipping.",
+      "plain": "A limiter is a high-ratio dynamics processor intended to constrain output level. Clipping truncates or rounds waveform peaks once they exceed a ceiling.",
+      "technical": "Lookahead, oversampling, true-peak estimation, release behavior and clipping curve affect distortion and inter-sample peak control. Hard clipping and soft clipping have different transfer functions.",
+      "use": "Use peak control when peaks are preventing a useful level or causing downstream overload. Make small moves and monitor transient integrity.",
+      "avoid": "A limiter is not a substitute for a balanced mix. Heavy clipping can add harsh harmonics and flatten impact.",
+      "related": [
+        "compression",
+        "loudness",
+        "clipping"
+      ]
+    },
+    {
+      "id": "saturation",
+      "title": "Saturation and distortion",
+      "category": "Processing",
+      "level": "Intermediate",
+      "summary": "Add nonlinear harmonic content, density and perceived texture.",
+      "plain": "Saturation is a broad term for nonlinear signal behavior that changes waveform shape and creates harmonics. Distortion ranges from subtle coloration to obvious damage or creative transformation.",
+      "technical": "Symmetric and asymmetric transfer curves create different harmonic patterns. Tape models may include hysteresis, bias, frequency-dependent saturation and compression; transformer/tube models vary widely. Oversampling can reduce aliasing from nonlinear processing.",
+      "use": "Use subtle saturation to add density, help bass translate, or create character. Filter before or after distortion to control which frequencies drive and receive harmonics.",
+      "avoid": "Level-match carefully. More drive usually means more loudness, which can bias judgment. Watch aliasing and high-frequency buildup.",
+      "related": [
+        "harmonics",
+        "clipping",
+        "bass-translation"
+      ]
+    },
+    {
+      "id": "reverb",
+      "title": "Reverb",
+      "category": "Processing",
+      "level": "Beginner",
+      "summary": "Create the impression of acoustic space, depth and sustain.",
+      "plain": "Reverb is the dense collection of reflections that follows a sound in an environment or is synthesized by an effect. Early reflections, decay, pre-delay and frequency damping shape its character.",
+      "technical": "Convolution reverbs use measured or designed impulse responses. Algorithmic reverbs synthesize reflection networks. Decay time is frequency-dependent in real spaces; diffusion controls reflection density.",
+      "use": "Use sends for shared spaces, filter returns, and automate send level by phrase. Pre-delay can preserve the initial consonant or transient before the reverb blooms.",
+      "avoid": "Too much reverb can blur timing, mask detail and push a source backward. Long tails accumulate across arrangements.",
+      "related": [
+        "delay",
+        "depth",
+        "mixing-space"
+      ]
+    },
+    {
+      "id": "delay",
+      "title": "Delay",
+      "category": "Processing",
+      "level": "Beginner",
+      "summary": "Create discrete repeats, rhythmic movement and depth.",
+      "plain": "Delay repeats a signal after a time interval. Feedback routes some delayed signal back into the delay path, producing additional repeats.",
+      "technical": "Delay time can be free-running or tempo-synchronized. Feedback filtering, modulation, saturation and stereo routing determine repeat character. Ping-pong delays alternate repeats between channels.",
+      "use": "Use slapback for size, tempo delays for rhythmic support, and automated throws for phrase endings. Filter feedback to keep repeats from competing with the dry source.",
+      "avoid": "Feedback can build quickly. Check stereo return in mono and avoid leaving delays loud throughout every phrase.",
+      "related": [
+        "reverb",
+        "modulation",
+        "routing"
+      ]
+    },
+    {
+      "id": "sidechain",
+      "title": "Sidechain processing",
+      "category": "Processing",
+      "level": "Intermediate",
+      "summary": "Use one signal to control processing on another signal.",
+      "plain": "A sidechain is a control path. A kick can trigger gain reduction on a bass or pad without the kick itself becoming part of the audible bass signal.",
+      "technical": "The detector may use an external key input or an internal filtered signal. Sidechain filtering changes what triggers gain reduction without necessarily changing the audible signal.",
+      "use": "Use for kick/bass separation, rhythmic pumping, de-essing and frequency-conscious ducking. Tune timing to the groove and desired recovery.",
+      "avoid": "Do not confuse sidechain input routing with an audible send. Excessive ducking can make the mix breathe unnaturally.",
+      "related": [
+        "compression",
+        "routing",
+        "dynamic-eq"
+      ]
+    },
+    {
+      "id": "mid-side",
+      "title": "Mid-side processing",
+      "category": "Processing",
+      "level": "Advanced",
+      "summary": "Process center and side information separately.",
+      "plain": "Mid represents the common information between left and right; side represents their difference. Mid-side tools let you shape center and width components independently.",
+      "technical": "For a conventional encode, M=(L+R)/2 and S=(L-R)/2. Decode reconstructs left and right from mid and side. Gain changes or filtering in the side path can alter stereo width and mono compatibility.",
+      "use": "Use subtle mid-side EQ to manage center clarity or side ambience. Always audition the decoded stereo result and mono sum.",
+      "avoid": "Side information can contain phase-sensitive content. Do not assume a wider signal is a better signal.",
+      "related": [
+        "stereo-mono",
+        "phase-polarity",
+        "equalization"
+      ]
+    },
+    {
+      "id": "loudness",
+      "title": "Loudness and LUFS",
+      "category": "Fundamentals",
+      "level": "Intermediate",
+      "summary": "Understand loudness measurements and delivery targets.",
+      "plain": "LUFS is a loudness unit referenced to full scale, used to estimate perceived program loudness. Integrated, short-term and momentary readings describe different time windows.",
+      "technical": "Standards such as ITU-R BS.1770 use frequency weighting and channel weighting; loudness range (LRA) describes variation, not a target. True peak estimates reconstructed waveform peaks between samples.",
+      "use": "Use loudness meters to check delivery requirements and compare references at matched loudness. Treat platform normalization as playback gain management, not a mixing target.",
+      "avoid": "Do not master to one universal LUFS number. The appropriate loudness depends on genre, distribution, dynamics and client specification.",
+      "related": [
+        "dynamics-range",
+        "limiting",
+        "metering"
+      ]
+    },
+    {
+      "id": "metering",
+      "title": "Audio metering",
+      "category": "Fundamentals",
+      "level": "Beginner",
+      "summary": "Choose the right meter for the question you are asking.",
+      "plain": "Peak meters show instantaneous or sample peaks; RMS estimates average energy; loudness meters estimate perceived program level; correlation meters help inspect stereo relationship.",
+      "technical": "Meter ballistics, weighting curves, oversampling, integration windows and channel layouts affect readings. A sample-peak meter cannot guarantee true-peak compliance.",
+      "use": "Use peak meters for overload checks, loudness meters for delivery, spectrum analyzers for tonal clues, and correlation meters as one mono-compatibility diagnostic.",
+      "avoid": "Meters are instruments, not judges. A visually unusual reading is not automatically an audible defect.",
+      "related": [
+        "loudness",
+        "frequency-spectrum",
+        "stereo-mono"
+      ]
+    },
+    {
+      "id": "bass-translation",
+      "title": "Bass translation",
+      "category": "Instruments",
+      "level": "Intermediate",
+      "summary": "Make bass information audible across different playback systems.",
+      "plain": "Small speakers may not reproduce deep sub frequencies strongly. Harmonics, arrangement and controlled mid-bass content can help a bass line remain perceptible without relying only on sub energy.",
+      "technical": "Perceived pitch can be inferred from upper harmonics even when the fundamental is attenuated. Playback response, room modes, phase alignment and masking all affect low-frequency translation.",
+      "use": "Check the bass on headphones, monitors and small speakers. Consider parallel saturation, octave layers or carefully controlled harmonics. Keep the sub region organized and inspect mono.",
+      "avoid": "Do not boost sub blindly. More low end can consume headroom without making the part more audible on small systems.",
+      "related": [
+        "harmonics",
+        "saturation",
+        "masking"
+      ]
+    },
+    {
+      "id": "vocal-deessing",
+      "title": "De-essing",
+      "category": "Processing",
+      "level": "Intermediate",
+      "summary": "Control excessive sibilance without dulling the entire vocal.",
+      "plain": "A de-esser is a frequency-conscious dynamics processor that reduces level when sibilant energy becomes excessive. It may use a split-band or wideband design.",
+      "technical": "Detection frequency, bandwidth, threshold, range, attack and release determine which consonants trigger gain reduction and how natural the result remains. Dynamic EQ can perform a related task.",
+      "use": "Find the actual sibilant region in the recording, then reduce only the sharp events. Recheck after compression, brightening and time-based effects.",
+      "avoid": "Do not set a fixed frequency based only on a chart. Sibilance varies by voice, microphone, pronunciation and recording chain.",
+      "related": [
+        "dynamic-eq",
+        "compression",
+        "vocals"
+      ]
+    },
+    {
+      "id": "arrangement",
+      "title": "Arrangement as a mixing tool",
+      "category": "Mixing",
+      "level": "Beginner",
+      "summary": "Solve balance and masking before reaching for another processor.",
+      "plain": "Arrangement determines which sounds compete in time, register, rhythm and stereo space. A mix cannot fully repair every conflict created by too many overlapping parts.",
+      "technical": "Spectral and temporal masking interact with musical register, envelope and perceptual salience. Muting, octave displacement and rhythmic variation can change masking more cleanly than complex processing.",
+      "use": "Mute competing layers, simplify voicings, change note registers, vary rhythm, or automate parts so they take turns occupying attention.",
+      "avoid": "Do not treat every mix issue as a plugin problem. Sometimes the cleanest processing chain is a better arrangement.",
+      "related": [
+        "masking",
+        "frequency-spectrum",
+        "automation"
+      ]
+    },
+    {
+      "id": "automation",
+      "title": "Mix automation",
+      "category": "Mixing",
+      "level": "Intermediate",
+      "summary": "Make time-varying mix decisions that static processing cannot provide.",
+      "plain": "Automation changes parameters over the course of a song: track level, sends, panning, filter cutoff, effect feedback or plugin controls.",
+      "technical": "Automation can be sample-accurate or block-based depending on the DAW and parameter. Smoothing, interpolation and plugin parameter mapping affect zipper noise and timing.",
+      "use": "Automate vocal rides before heavy compression, effect throws at phrase endings, section transitions, and changing ambience across song sections.",
+      "avoid": "Do not automate everything. Focus on moments that support lyric, groove, dynamics and arrangement.",
+      "related": [
+        "arrangement",
+        "reverb",
+        "delay"
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "Buses, sends and routing",
+      "category": "Mixing",
+      "level": "Intermediate",
+      "summary": "Understand inserts, sends, returns, buses and parallel paths.",
+      "plain": "An insert processes a track directly. A send routes some signal to another channel, often an effect return. A bus combines multiple tracks for shared processing and control.",
+      "technical": "Routing topology affects gain structure, latency compensation, feedback safety and phase alignment. Pre-fader and post-fader sends respond differently to source fader moves.",
+      "use": "Use shared reverb/delay sends, instrument buses for group control, and parallel buses for blended processing. Label routes clearly and check gain staging.",
+      "avoid": "Avoid accidental feedback loops and duplicate dry signals on wet returns. Confirm whether a plugin is 100% wet on a send.",
+      "related": [
+        "parallel-compression",
+        "sidechain",
+        "reverb"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring and room acoustics",
+      "category": "Fundamentals",
+      "level": "Intermediate",
+      "summary": "Make reliable decisions with headphones, monitors and a listening environment.",
+      "plain": "Monitoring is the playback system and environment used to judge a mix. Room reflections, standing waves, speaker placement and headphone response influence perception.",
+      "technical": "Room modes create frequency-dependent peaks and nulls. Early reflections alter imaging and frequency response. Calibration and measurement can help but do not replace translation checks.",
+      "use": "Use consistent listening levels, learn your monitors, position speakers symmetrically, and cross-check on several playback systems.",
+      "avoid": "Do not make large EQ decisions to compensate for a single room null. A deep cancellation may not be fixable with EQ.",
+      "related": [
+        "stereo-mono",
+        "frequency-spectrum",
+        "metering"
+      ]
+    },
+    {
+      "id": "sampling-aliasing",
+      "title": "Sampling, bit depth and aliasing",
+      "category": "Fundamentals",
+      "level": "Advanced",
+      "summary": "Understand digital audio representation and nonlinear processing artifacts.",
+      "plain": "Digital audio represents a continuous waveform as samples measured at a fixed sample rate. Bit depth determines quantization resolution. Aliasing occurs when content above the Nyquist limit folds into lower frequencies.",
+      "technical": "The Nyquist frequency is half the sample rate. Anti-alias filters limit bandwidth before conversion. Nonlinear plugins can generate harmonics above Nyquist; oversampling raises internal processing rate and filters before returning to session rate.",
+      "use": "Use appropriate sample rates for delivery and oversampling when nonlinear processing produces audible aliasing. Dither when reducing bit depth for final fixed-point delivery.",
+      "avoid": "Higher sample rates are not automatically better for every session. Consider CPU, plugin support and delivery requirements.",
+      "related": [
+        "harmonics",
+        "saturation",
+        "metering"
+      ]
+    },
+    {
+      "id": "transient-shaping",
+      "title": "Transient shaping",
+      "category": "Processing",
+      "level": "Intermediate",
+      "summary": "Change attack and sustain without using conventional threshold-based compression.",
+      "plain": "A transient shaper changes the attack and sustain portions of a sound's envelope. It can add punch, shorten tails or emphasize room sustain.",
+      "technical": "Implementations may use envelope followers, multiband detection or transient extraction. They can affect noise, bleed and sustain differently from a compressor.",
+      "use": "Use on drums, plucked instruments and percussion when envelope shape is the issue. Make subtle changes and listen in the full groove.",
+      "avoid": "Large attack boosts can exaggerate clicks and spill. Sustain reduction can make performances feel unnatural.",
+      "related": [
+        "compression",
+        "dynamics-range",
+        "drums"
+      ]
+    }
+  ],
+  "learning_paths": [
+    {
+      "id": "mixing-foundations",
+      "title": "Mixing Foundations",
+      "lessons": [
+        "gain-staging",
+        "frequency-spectrum",
+        "masking",
+        "dynamics-range",
+        "equalization",
+        "compression",
+        "reverb",
+        "routing"
+      ]
+    },
+    {
+      "id": "dynamics-and-tone",
+      "title": "Dynamics & Tonal Control",
+      "lessons": [
+        "compression",
+        "compressor-types",
+        "dynamic-eq",
+        "parallel-compression",
+        "limiting",
+        "saturation",
+        "transient-shaping",
+        "vocal-deessing"
+      ]
+    },
+    {
+      "id": "advanced-engineering",
+      "title": "Advanced Audio Engineering",
+      "lessons": [
+        "phase-polarity",
+        "stereo-mono",
+        "mid-side",
+        "sampling-aliasing",
+        "loudness",
+        "metering",
+        "sidechain",
+        "monitoring"
+      ]
+    }
+  ]
+}
